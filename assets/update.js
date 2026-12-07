@@ -6,7 +6,8 @@
   const CONFIG = {
     clientId: "33b2850e-4da2-4d06-aed2-ee0d366a47c6",
     tenantId: "87f37485-0c5b-4a9d-9306-13d4f69f209e",
-    redirectUri: "https://middletownri.github.io/projects/update.html",
+    // Works at projects.middletownri.gov and the old github.io address (both are allowed in Entra)
+    redirectUri: location.origin + location.pathname,
     siteId: "middletownri.sharepoint.com,d850d23a-f608-4897-a8c0-f188b5c53ed4,32fc5993-d2b2-46fa-a5c1-28ec1584eb9b",
     listName: "Town Projects",
     scopes: ["https://graph.microsoft.com/Sites.Selected"]
