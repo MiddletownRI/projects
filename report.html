@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Council Project Report | Town of Middletown, RI</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* A printed briefing for Town Council: letter-size, light only, reads top to bottom. */
+:root {
+  --paper: #ffffff; --ink: #14232e; --ink-2: #4b5e6b; --line: #d8e1e6; --rule: #b9c7cf;
+  --harbor: #1d4e6b; --tide: #e6eff3;
+  --warn: #8a5600; --warn-bg: #fbf0d9; --bad: #b3261e; --bad-bg: #fbe7e5;
+  --info: #1f5fa8; --info-bg: #e5eefa; --hold: #6a4fa0; --hold-bg: #efeaf8;
+  --none: #56636c; --none-bg: #eceff1;
+  --display: "Source Serif 4", Georgia, serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: #eef2f4; }
+body { margin: 0; font: 14px/1.45 var(--body); color: var(--ink); background: #eef2f4; -webkit-text-size-adjust: 100%; }
+.sheet { max-width: 8.5in; margin: 24px auto; background: var(--paper); padding: 0.6in 0.65in; box-shadow: 0 1px 3px rgba(20,35,46,.12); }
+.bar { max-width: 8.5in; margin: 16px auto 0; display: flex; justify-content: flex-end; gap: 8px; padding: 0 16px; }
+.bar button { font: 600 14px var(--body); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--harbor); background: var(--harbor); color: #fff; cursor: pointer; }
+header.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 3px solid var(--harbor); padding-bottom: 10px; }
+.eyebrow { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 4px; font-weight: 600; }
+h1 { font: 600 28px/1.1 var(--display); margin: 0; color: var(--harbor); }
+.meta { text-align: right; font-size: 12px; color: var(--ink-2); }
+.meta b { color: var(--ink); font-weight: 600; }
+h2 { font: 600 17px/1.2 var(--display); color: var(--harbor); margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); break-after: avoid; }
+h3 { font: 700 12px var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 16px 0 6px; break-after: avoid; }
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 16px; }
+.tile { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.tile .n { font: 600 26px/1 var(--display); font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 11.5px; color: var(--ink-2); margin-top: 4px; }
+.tile.flag .n { color: var(--bad); }
+.note { color: var(--ink-2); margin: 6px 0; }
+ul.changes { margin: 0; padding-left: 18px; }
+ul.changes li { margin: 3px 0; }
+.from { color: var(--ink-2); text-decoration: line-through; }
+.attn { border-left: 3px solid var(--warn); padding: 6px 0 6px 12px; margin: 8px 0; break-inside: avoid; }
+.attn.bad { border-left-color: var(--bad); }
+.attn .t { font-weight: 600; }
+.attn p { margin: 3px 0 0; color: var(--ink-2); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); font-weight: 600; border-bottom: 1px solid var(--rule); padding: 5px 6px; }
+td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr { break-inside: avoid; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 10px; white-space: nowrap; background: var(--tide); color: var(--harbor); }
+.tag.warn { background: var(--warn-bg); color: var(--warn); } .tag.bad { background: var(--bad-bg); color: var(--bad); }
+.tag.info { background: var(--info-bg); color: var(--info); } .tag.hold { background: var(--hold-bg); color: var(--hold); }
+.tag.none { background: var(--none-bg); color: var(--none); }
+.stale { color: var(--warn); font-weight: 600; }
+footer { margin-top: 26px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 12px; }
+a { color: var(--harbor); }
+.err { color: var(--bad); }
+@media (max-width: 700px) {
+  .sheet { margin: 0; padding: 20px 16px; box-shadow: none; }
+  header.top { flex-direction: column; align-items: flex-start; }
+  .meta { text-align: left; }
+  .tiles { grid-template-columns: repeat(3, 1fr); }
+  table, thead, tbody, tr, td { display: block; } thead { display: none; }
+  tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td { border: 0; padding: 2px 0; }
+}
+@media print {
+  @page { size: letter; margin: 0.5in; }
+  html, body { background: #fff; }
+  .bar { display: none; }
+  .sheet { margin: 0; padding: 0; max-width: none; box-shadow: none; }
+  thead { display: table-header-group; }
+}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" onclick="window.print()">Print or save as PDF</button></div>
+<main class="sheet" id="report"><p class="note">Loading report…</p></main>
+<script src="assets/data.js?v=9"></script>
+<script src="assets/report.js?v=1"></script>
+</body>
+</html>
